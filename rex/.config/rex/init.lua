@@ -5,10 +5,9 @@
 -- keep the tmux muscle memory from ~/.tmux.conf: ctrl+b is the prefix and
 -- the keys after it do the same thing they do there.
 --
--- Appearance (font, padding, opacity, theme) is not configurable from this
--- file yet; it lives in Rex Settings. The colour theme is themes/mono.ghostty
--- next to this file, imported with:
---   rex do client.theme.import path="$HOME/.config/rex/themes/mono.ghostty"
+-- Appearance (theme, tabs, sidebar, panes) is not configurable from this
+-- file yet; it lives in Rex Settings and is captured as `defaults write`
+-- calls in scripts/rex-defaults.sh (apply with `make rex-defaults`).
 --
 -- Apply changes with `rex config reload`; validate with `rex config check`.
 

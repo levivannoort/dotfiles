@@ -51,6 +51,10 @@ restow: unstow stow ## unstow then stow again (picks up renamed/removed files)
 macos: ## apply macOS system defaults
 	"$(DOTFILES)/scripts/macos-defaults.sh"
 
+.PHONY: rex-defaults
+rex-defaults: ## apply Rex interface settings (quit Rex first)
+	"$(DOTFILES)/scripts/rex-defaults.sh"
+
 .PHONY: migrate-claude
 migrate-claude: ## move Claude runtime state out of the repo (run with no session active)
 	"$(DOTFILES)/scripts/migrate-claude-state.sh"
@@ -68,6 +72,7 @@ lint-shell: ## syntax-check shell sources
 	zsh -n fzf/.fzf.zsh
 	zsh -n zsh/.local/bin/do-fetch-kubernetes-context
 	bash -n scripts/macos-defaults.sh
+	bash -n scripts/rex-defaults.sh
 	bash -n scripts/migrate-claude-state.sh
 	bash -n scripts/check-no-claude-state.sh
 
