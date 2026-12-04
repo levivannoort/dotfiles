@@ -80,10 +80,11 @@ fi
 
 # ------ tmux ------
 # ghostty already launches tmux directly; this covers every other terminal.
-# Guards: interactive only, not already inside tmux, tmux actually installed,
-# real terminal, and NO_AUTO_TMUX=1 as an escape hatch. `exec` means quitting
-# tmux ends the terminal instead of dropping to a bare parent shell.
-if [[ -o interactive && -z "$TMUX" && -z "$NO_AUTO_TMUX" && "$TERM" != "dumb" ]] \
+# Guards: interactive only, not already inside tmux, not inside Rex (it is
+# its own multiplexer and sets REX_BLOCK in every terminal), tmux actually
+# installed, real terminal, and NO_AUTO_TMUX=1 as an escape hatch. `exec`
+# means quitting tmux ends the terminal instead of dropping to a bare shell.
+if [[ -o interactive && -z "$TMUX" && -z "$REX_BLOCK" && -z "$NO_AUTO_TMUX" && "$TERM" != "dumb" ]] \
    && [[ -t 0 && -t 1 ]] && (( $+commands[tmux] )); then
   exec tmux new-session -A -s main
 fi

@@ -7,7 +7,7 @@ DOTFILES := $(patsubst %/,%,$(dir $(abspath $(lastword $(MAKEFILE_LIST)))))
 TARGET ?= $(HOME)
 BREWFILE := $(DOTFILES)/brew/.config/brew/Brewfile
 
-PACKAGES := brew claude fzf ghostty git k9s kube tmux vim zsh
+PACKAGES := brew claude fzf ghostty git k9s kube rex tmux vim zsh
 
 # --no-folding is deliberate and applies to every package.
 #
